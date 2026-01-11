@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container mt-5"> <!-- Asigna margenes y tamaños a la web directamente -->
+        <h2>Tareas Pendientes</h2>
+
+        <!-- Boton de Bootstrap con funcion, con el target referenciamos al modal de agregar o editar y onclick accionamos la funcion -->
+        <button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#modalTarea"
+            onclick="abrirNuevaTarea()"> Añadir Tarea </button>
+
+        <table class="table table-dark table-striped table-hover text-center">
+            <thead>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Descripción</th>
+                    <th scope="col">Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tablaTareas"> <!-- Este id nos va a servir luego para rellenar copn JS -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Modal Agregar y Editar -->
+    <div class="modal fade" id="modalTarea" tabindex="-1" aria-labelledby="modalTareaLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="modalTareaLabel">Tarea</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" id="idTarea">
+
+                    <div class="mb-3">
+                        <label for="descripcionTarea" class="form-label">Descripción</label>
+                        <input type="text" id="descripcionTarea" class="form-control">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" onclick="guardarTarea()">Guardar</button>
+                    <!-- LLama a la funcion guardarTarea -->
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancelar</button>
+                    <!-- Cambio el boton de cancelar de btn-secondary a btn-danger para que salga en rojo -->
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+</body>
+
+</html>

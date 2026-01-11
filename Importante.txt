@@ -1,0 +1,6 @@
+Hola Salva, quería aclarar que todas las pruebas las he realizado con Live Server de Visual, ahí la persistencia de Cookies si funciona.
+Cuando he probado las Cookies desde el escritorio, con una direccion estilo file:///, las Cookies no funcionan. No entendia por que la funcionalidad cambia según la direcció,
+pregunté a la IA y según esta las Cookies funcionan bien bajo un servidor web en http/https por eso en Live Server funciona.
+Pero en cambio al abrir el archivo dirctamente no las carga. 
+
+Supongo que evidentemente ya lo sabias, era solo por aclararlo y para quedarme yo tranquilo.
